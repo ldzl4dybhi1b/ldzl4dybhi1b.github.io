@@ -1,0 +1,1329 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>全家一家亲小说_家庭故事视频平台_原创温情内容社区</title>
+<meta name="description" content="全家一家亲小说官方网站，专注家庭题材原创视频与温情故事内容的视频品牌，汇聚创作者、连载专栏与社区互动，品质内容持续更新。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e6b5c'/%3E%3Ccircle cx='24' cy='26' r='8' fill='%23f7c86b'/%3E%3Ccircle cx='42' cy='26' r='8' fill='%23f7c86b'/%3E%3Cpath d='M14 46c0-9 8-14 18-14s18 5 18 14' fill='none' stroke='%23ffffff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{
+  --green:#0e6b5c;
+  --green-deep:#0a4f44;
+  --green-soft:#e3f0eb;
+  --earth:#8a6a45;
+  --earth-soft:#f4ede2;
+  --amber:#e0a437;
+  --ink:#1d2723;
+  --muted:#5c6b64;
+  --line:#d8e2dd;
+  --bg:#fafcf9;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(14,107,92,.10);
+  --announce-h:44px;
+  --head-h:64px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--announce-h) + var(--head-h) + 12px)}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img,svg{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4{margin:0;line-height:1.35;font-weight:700}
+p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- 吸顶公告条 + 页头 ---------- */
+.sticky-top{position:sticky;top:0;z-index:80}
+.announce{
+  height:var(--announce-h);
+  display:flex;align-items:center;
+  background:linear-gradient(90deg,var(--green-deep),var(--green) 55%,#127a68);
+  color:#eafaf4;font-size:.83rem;overflow:hidden;
+}
+.announce .wrap{display:flex;align-items:center;gap:14px;min-width:0}
+.announce-tag{
+  flex:none;background:var(--amber);color:#3a2a08;font-weight:700;
+  font-size:.72rem;padding:2px 9px;border-radius:999px;letter-spacing:.04em;
+}
+.announce-text{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.announce-more{flex:none;margin-left:auto;font-size:.78rem;border-bottom:1px solid rgba(255,255,255,.45);white-space:nowrap}
+@media(max-width:640px){.announce-more{display:none}}
+header.site-head{
+  height:var(--head-h);
+  background:rgba(250,252,249,.94);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.head-inner{display:flex;align-items:center;gap:20px;height:100%}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.06rem;letter-spacing:.01em;white-space:nowrap}
+.logo-mark{width:34px;height:34px;flex:none}
+.logo small{display:block;font-size:.62rem;font-weight:500;color:var(--muted);letter-spacing:.22em;margin-top:-2px}
+nav.main-nav{display:flex;gap:4px;margin-left:6px}
+nav.main-nav a{
+  padding:8px 12px;border-radius:10px;font-size:.92rem;color:var(--muted);
+  transition:background .2s,color .2s;white-space:nowrap;
+}
+nav.main-nav a:hover,nav.main-nav a:focus-visible{background:var(--green-soft);color:var(--green-deep)}
+.search-box{
+  margin-left:auto;display:flex;align-items:center;gap:6px;
+  background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 6px 5px 14px;
+  transition:border-color .2s,box-shadow .2s;min-width:0;
+}
+.search-box:focus-within{border-color:var(--green);box-shadow:0 0 0 3px rgba(14,107,92,.13)}
+.search-box input{border:none;outline:none;font-size:.88rem;width:150px;background:transparent;color:var(--ink);min-width:0}
+.search-box button{
+  background:var(--green);color:#fff;border-radius:999px;font-size:.82rem;padding:6px 14px;flex:none;font-weight:600;
+}
+.search-box button:hover{background:var(--green-deep)}
+.hamburger{display:none;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);align-items:center;justify-content:center;flex-direction:column;gap:4px}
+.hamburger span{display:block;width:18px;height:2px;background:var(--ink);transition:transform .25s,opacity .25s}
+.hamburger[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.hamburger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.hamburger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+@media(max-width:980px){
+  nav.main-nav{
+    position:absolute;top:calc(var(--announce-h) + var(--head-h));left:0;right:0;
+    background:#fff;border-bottom:1px solid var(--line);
+    flex-direction:column;padding:10px 5vw 16px;gap:2px;
+    box-shadow:0 18px 28px rgba(14,107,92,.10);
+    display:none;
+  }
+  nav.main-nav.open{display:flex}
+  nav.main-nav a{padding:11px 12px;font-size:.96rem}
+  .hamburger{display:flex}
+  .search-box{margin-left:auto}
+  .search-box input{width:110px}
+}
+@media(max-width:560px){
+  .search-box{padding-left:10px}
+  .search-box input{width:84px;font-size:.8rem}
+  .search-box button{padding:6px 10px;font-size:.76rem}
+  .logo span.logo-txt{font-size:.95rem}
+}
+
+/* ---------- 通用 section ---------- */
+section{position:relative}
+.sec{padding:64px 0}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:30px}
+.sec-kicker{
+  display:inline-flex;align-items:center;gap:8px;font-size:.74rem;letter-spacing:.2em;
+  color:var(--earth);font-weight:700;text-transform:uppercase;margin-bottom:8px;
+}
+.sec-kicker::before{content:"";width:22px;height:2px;background:var(--earth)}
+h2{font-size:clamp(1.35rem,2.6vw,1.85rem);letter-spacing:.01em}
+.sec-desc{color:var(--muted);font-size:.94rem;max-width:56ch}
+.link-more{font-size:.86rem;font-weight:600;color:var(--green);white-space:nowrap;border-bottom:1px dashed rgba(14,107,92,.4);padding-bottom:2px}
+.link-more:hover{color:var(--green-deep)}
+
+/* ---------- 首屏 4:6 ---------- */
+.hero{padding:52px 0 20px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:44px;align-items:center}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:8px;background:var(--green-soft);color:var(--green-deep);
+  font-size:.76rem;font-weight:700;letter-spacing:.1em;padding:6px 14px;border-radius:999px;margin-bottom:20px;
+}
+.hero-badge i{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block}
+h1{font-size:clamp(1.9rem,4.1vw,3rem);letter-spacing:-.01em;line-height:1.22}
+h1 .hl{color:var(--green);position:relative}
+h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:.04em;height:.3em;background:rgba(224,164,55,.35);z-index:-1;border-radius:3px}
+.hero-lead{margin-top:18px;color:var(--muted);font-size:1rem;max-width:34em}
+.hero-intro{margin-top:16px;font-size:.92rem;color:#3c4a44;line-height:1.85}
+.hero-stats{display:flex;gap:26px;flex-wrap:wrap;margin-top:26px}
+.hero-stat b{display:block;font-size:1.5rem;color:var(--green-deep);letter-spacing:-.01em}
+.hero-stat span{font-size:.76rem;color:var(--muted);letter-spacing:.05em}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 24px;border-radius:999px;font-size:.9rem;font-weight:700;transition:transform .18s,box-shadow .18s,background .18s;
+}
+.btn:active{transform:scale(.97)}
+.btn-primary{background:var(--green);color:#fff;box-shadow:0 8px 20px rgba(14,107,92,.28)}
+.btn-primary:hover{background:var(--green-deep);box-shadow:0 10px 26px rgba(14,107,92,.36)}
+.btn-ghost{border:1.5px solid var(--green);color:var(--green-deep);background:#fff}
+.btn-ghost:hover{background:var(--green-soft)}
+.hero-art{position:relative}
+.hero-art .frame{border-radius:22px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--line)}
+.hero-art img{width:100%;height:auto;aspect-ratio:16/11;object-fit:cover}
+.hero-float{
+  position:absolute;left:-14px;bottom:22px;background:#fff;border-radius:14px;
+  box-shadow:0 14px 34px rgba(14,107,92,.18);padding:12px 16px;display:flex;gap:12px;align-items:center;
+  border:1px solid var(--line);max-width:78%;
+}
+.hero-float .dot{width:9px;height:9px;border-radius:50%;background:#e05252;flex:none;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+.hero-float b{font-size:.82rem;display:block}
+.hero-float span{font-size:.72rem;color:var(--muted)}
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:30px}
+  .hero-float{left:10px;bottom:10px}
+}
+
+/* ---------- 图片通用 ---------- */
+.thumb{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--green-soft)}
+.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .45s ease}
+.thumb:hover img{transform:scale(1.04)}
+
+/* ---------- 精选图文（一主二副） ---------- */
+.feature-grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:24px}
+.feature-main{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .22s,box-shadow .22s;
+}
+.feature-main:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(14,107,92,.16)}
+.feature-main .cover{aspect-ratio:16/9}
+.feature-main .body{padding:22px 24px 24px}
+.tag-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tag{font-size:.71rem;font-weight:700;letter-spacing:.06em;padding:3px 10px;border-radius:999px;background:var(--earth-soft);color:var(--earth)}
+.tag.green{background:var(--green-soft);color:var(--green-deep)}
+.tag.amber{background:#fdf2dc;color:#8a6115}
+.feature-main h3{font-size:1.24rem;margin-bottom:10px}
+.feature-main p{color:var(--muted);font-size:.9rem}
+.meta-line{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.76rem;color:var(--muted);margin-top:14px}
+.meta-line .avatar-xs{width:22px;height:22px;border-radius:50%;flex:none}
+.feature-side{display:flex;flex-direction:column;gap:18px}
+.mini-card{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;
+  display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:center;
+  transition:border-color .2s,transform .2s;
+}
+.mini-card:hover{border-color:var(--green);transform:translateY(-2px)}
+.mini-card .thumb{aspect-ratio:1/1;border-radius:10px}
+.mini-card h3{font-size:.95rem;margin-bottom:5px}
+.mini-card p{font-size:.78rem;color:var(--muted);line-height:1.6}
+@media(max-width:860px){
+  .feature-grid{grid-template-columns:1fr}
+}
+
+/* ---------- 视频列表（单列图文列表） ---------- */
+.video-list{display:flex;flex-direction:column;gap:16px}
+.video-item{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:18px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 24px;align-items:center;
+  transition:border-color .2s,box-shadow .2s;
+}
+.video-item:hover{border-color:rgba(14,107,92,.4);box-shadow:0 8px 22px rgba(14,107,92,.08)}
+.video-item h3{font-size:1rem;margin-bottom:6px}
+.video-item .sum{font-size:.84rem;color:var(--muted);max-width:68ch}
+.video-item .meta-line{margin-top:10px}
+.video-ops{display:flex;gap:8px;flex:none}
+.icon-btn{
+  width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;
+  display:inline-flex;align-items:center;justify-content:center;font-size:.82rem;
+  transition:background .18s,border-color .18s,color .18s;color:var(--muted);
+}
+.icon-btn:hover{border-color:var(--green);color:var(--green-deep);background:var(--green-soft)}
+.icon-btn.active{background:var(--green);color:#fff;border-color:var(--green)}
+.icon-btn.heart.active{background:#e05252;border-color:#e05252;color:#fff}
+.count-num{font-variant-numeric:tabular-nums}
+@media(max-width:680px){
+  .video-item{grid-template-columns:1fr}
+  .video-ops{justify-content:flex-start}
+}
+
+/* ---------- 专题 ---------- */
+.topic-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.topic-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .22s,box-shadow .22s;
+}
+.topic-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.topic-card .cover{aspect-ratio:16/9;position:relative}
+.topic-badge{
+  position:absolute;top:12px;left:12px;background:rgba(10,79,68,.88);color:#fff;
+  font-size:.68rem;font-weight:700;padding:3px 10px;border-radius:999px;letter-spacing:.05em;
+}
+.topic-card .body{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.topic-card h3{font-size:1.02rem;margin-bottom:8px}
+.topic-card .sum{font-size:.82rem;color:var(--muted);margin-bottom:12px}
+.topic-items{display:flex;flex-direction:column;gap:7px;margin-top:auto;padding-top:12px;border-top:1px dashed var(--line)}
+.topic-items li{font-size:.79rem;color:#41504a;display:flex;gap:8px;align-items:baseline}
+.topic-items li::before{content:"·";color:var(--green);font-weight:900}
+.topic-status{font-size:.72rem;color:var(--earth);font-weight:700;margin-top:12px}
+
+/* ---------- 作者矩阵（双列简介） ---------- */
+.author-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.author-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:22px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:16px;
+  transition:border-color .2s,transform .2s;
+}
+.author-card:hover{border-color:var(--green);transform:translateY(-3px)}
+.avatar{width:64px;height:64px;border-radius:50%;overflow:hidden;flex:none;border:2px solid #fff;box-shadow:0 4px 14px rgba(14,107,92,.2)}
+.author-card h3{font-size:1rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.author-card .field{font-size:.74rem;color:var(--earth);font-weight:700;letter-spacing:.04em}
+.author-card .bio{font-size:.83rem;color:var(--muted);margin-top:8px}
+.author-data{display:flex;gap:16px;margin-top:12px;font-size:.76rem;color:var(--muted)}
+.author-data b{color:var(--green-deep);font-size:.9rem;display:block}
+.author-more{margin-top:12px;font-size:.78rem;font-weight:700;color:var(--green);display:inline-block}
+
+/* ---------- 评论（引用摘录 + 短评） ---------- */
+.quote-band{
+  background:linear-gradient(135deg,#0a4f44,#127a68);
+  color:#eafaf4;border-radius:22px;padding:38px 34px;margin-bottom:28px;position:relative;overflow:hidden;
+}
+.quote-band::after{
+  content:"”";position:absolute;right:26px;top:-32px;font-size:11rem;line-height:1;color:rgba(255,255,255,.08);font-family:Georgia,serif;
+}
+.quote-band blockquote{margin:0;font-size:clamp(1.02rem,2vw,1.28rem);line-height:1.7;max-width:60ch;font-weight:600}
+.quote-band cite{display:block;margin-top:16px;font-style:normal;font-size:.82rem;color:#bfe6da}
+.comment-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.comment-card{
+  background:var(--card);border:1px solid var(--line);border-left:3px solid var(--amber);
+  border-radius:12px;padding:16px 18px;
+}
+.comment-card .ch{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.comment-card .avatar-xs{width:30px;height:30px;border-radius:50%;flex:none}
+.comment-card b{font-size:.83rem}
+.comment-card .stars{font-size:.72rem;color:var(--amber);letter-spacing:.1em;margin-left:auto}
+.comment-card p{font-size:.83rem;color:#41504a}
+
+/* ---------- 关键词解析 ---------- */
+.analysis{background:var(--earth-soft);border-radius:24px;padding:clamp(28px,4vw,52px)}
+.analysis-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px}
+.analysis h2{margin-bottom:18px}
+.analysis h3{font-size:1.02rem;margin:22px 0 8px;color:var(--green-deep);display:flex;gap:10px;align-items:baseline}
+.analysis h3 .no{font-size:.7rem;color:var(--earth);font-weight:800;letter-spacing:.1em}
+.analysis p{font-size:.88rem;color:#3c4a44;margin-bottom:8px}
+.analysis-aside{
+  background:#fff;border-radius:16px;padding:22px 24px;border:1px solid rgba(138,106,69,.22);
+  align-self:start;
+}
+.analysis-aside h3{margin-top:0}
+.analysis-aside ul{display:flex;flex-direction:column;gap:11px;margin-top:6px}
+.analysis-aside li{font-size:.83rem;color:#41504a;padding-left:20px;position:relative}
+.analysis-aside li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:900;font-size:.78rem}
+@media(max-width:860px){.analysis-grid{grid-template-columns:1fr}}
+
+/* ---------- 动态 / 合作 / FAQ ---------- */
+.split-2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px}
+@media(max-width:900px){.split-2{grid-template-columns:1fr}}
+.timeline-list{display:flex;flex-direction:column;gap:0}
+.timeline-list li{
+  display:grid;grid-template-columns:74px minmax(0,1fr);gap:16px;padding:15px 0;border-bottom:1px dashed var(--line);
+}
+.timeline-list li:last-child{border-bottom:none}
+.timeline-list time{font-size:.76rem;font-weight:800;color:var(--green);font-variant-numeric:tabular-nums}
+.timeline-list h3{font-size:.94rem;margin-bottom:4px}
+.timeline-list p{font-size:.81rem;color:var(--muted)}
+.partner-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px}
+.partner-card{
+  border:1px solid var(--line);border-radius:12px;background:#fff;padding:16px;
+  display:flex;align-items:center;gap:11px;font-size:.85rem;font-weight:700;transition:border-color .2s,background .2s;
+}
+.partner-card:hover{border-color:var(--green);background:var(--green-soft)}
+.partner-card i{width:32px;height:32px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:.8rem;font-weight:800;color:#fff;flex:none}
+.faq{display:flex;flex-direction:column;gap:10px}
+.faq details{
+  background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 18px;
+  transition:border-color .2s;
+}
+.faq details[open]{border-color:var(--green)}
+.faq summary{
+  list-style:none;cursor:pointer;padding:15px 0;font-weight:700;font-size:.9rem;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:1.15rem;color:var(--green);font-weight:400;transition:transform .2s;flex:none}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq .ans{font-size:.83rem;color:var(--muted);padding:0 0 16px;border-top:1px dashed var(--line);padding-top:12px}
+
+/* ---------- 投稿 CTA ---------- */
+.cta-band{
+  background:var(--green);color:#eafaf4;border-radius:24px;padding:clamp(30px,5vw,52px);
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:26px;align-items:center;
+  position:relative;overflow:hidden;
+}
+.cta-band h2{color:#fff}
+.cta-band p{margin-top:10px;font-size:.9rem;color:#c9e9de;max-width:52ch}
+.cta-band .btn-primary{background:var(--amber);color:#3a2a08;box-shadow:none}
+.cta-band .btn-primary:hover{background:#f0b953}
+.cta-band .btn-ghost{border-color:rgba(255,255,255,.6);color:#fff;background:transparent}
+.cta-band .btn-ghost:hover{background:rgba(255,255,255,.14)}
+@media(max-width:760px){.cta-band{grid-template-columns:1fr}}
+
+/* ---------- 页脚 ---------- */
+footer.site-foot{background:#0c1a16;color:#9fb8ae;padding:54px 0 26px;margin-top:20px;font-size:.85rem}
+.foot-grid{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(2,minmax(0,1fr));gap:36px}
+.foot-brand .logo{color:#fff;margin-bottom:14px}
+.foot-brand p{max-width:40ch;color:#8fa89e;line-height:1.8}
+.foot-col h3{color:#fff;font-size:.88rem;margin-bottom:14px;letter-spacing:.05em}
+.foot-col li{margin-bottom:9px}
+.foot-col a:hover{color:#fff}
+.foot-bottom{
+  margin-top:38px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);
+  display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.76rem;color:#7a938a;
+}
+@media(max-width:760px){.foot-grid{grid-template-columns:1fr 1fr}.foot-brand{grid-column:1/-1}}
+
+/* ---------- 回到顶部 / Toast / 弹窗 ---------- */
+#toTop{
+  position:fixed;right:20px;bottom:24px;width:46px;height:46px;border-radius:50%;
+  background:var(--green);color:#fff;display:none;align-items:center;justify-content:center;
+  box-shadow:0 10px 24px rgba(14,107,92,.35);z-index:70;font-size:1.05rem;
+}
+#toTop.show{display:inline-flex}
+#toast{
+  position:fixed;left:50%;bottom:34px;transform:translate(-50%,20px);opacity:0;pointer-events:none;
+  background:#0c1a16;color:#fff;padding:10px 20px;border-radius:999px;font-size:.83rem;z-index:120;
+  transition:opacity .25s,transform .25s;max-width:88vw;text-align:center;
+}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-mask{
+  position:fixed;inset:0;background:rgba(12,26,22,.55);backdrop-filter:blur(3px);
+  display:none;align-items:center;justify-content:center;padding:20px;z-index:110;
+}
+.modal-mask.open{display:flex}
+.modal{
+  background:#fff;border-radius:18px;width:min(520px,100%);max-height:86vh;overflow:auto;
+  padding:26px 26px 24px;box-shadow:0 30px 70px rgba(0,0,0,.3);
+}
+.modal h3{font-size:1.08rem;margin-bottom:8px}
+.modal p{font-size:.85rem;color:var(--muted);margin-bottom:16px}
+.modal label{display:block;font-size:.78rem;font-weight:700;color:#3c4a44;margin:12px 0 6px}
+.modal input,.modal textarea{
+  width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-family:inherit;
+  font-size:.86rem;outline:none;background:#fbfdfb;color:var(--ink);
+}
+.modal input:focus,.modal textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(14,107,92,.12)}
+.modal-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
+.modal-close{position:relative;float:right;font-size:1.3rem;line-height:1;color:var(--muted);padding:2px 6px;border-radius:8px}
+.modal-close:hover{background:var(--green-soft);color:var(--green-deep)}
+.share-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.share-row button{
+  border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:.82rem;font-weight:600;
+}
+.share-row button:hover{background:var(--green-soft);border-color:var(--green)}
+
+/* 搜索结果高亮 */
+.search-hit{outline:3px solid var(--amber);outline-offset:3px;border-radius:14px;transition:outline-color .3s}
+.hidden-item{display:none!important}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<!-- 吸顶：公告条 + 页头 -->
+<div class="sticky-top">
+  <div class="announce" role="region" aria-label="平台公告">
+    <div class="wrap">
+      <span class="announce-tag">官方发布</span>
+      <span class="announce-text">《餐桌边的三代人》第 12 集上线 · 冬季征稿「我家的年味」开启报名 · 创作者扶持计划第三期开放上传</span>
+      <a class="announce-more" href="#news">查看更新</a>
+    </div>
+  </div>
+  <header class="site-head">
+    <div class="wrap head-inner">
+      <a class="logo" href="#top" aria-label="全家一家亲小说官方网站首页">
+        <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="15" fill="#0e6b5c"/>
+          <circle cx="24" cy="26" r="7" fill="#f7c86b"/>
+          <circle cx="42" cy="26" r="7" fill="#f7c86b"/>
+          <path d="M14 47c0-9 8-14 18-14s18 5 18 14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        <span>
+          <span class="logo-txt">全家一家亲小说</span>
+          <small>家庭故事 · 视频官网</small>
+        </span>
+      </a>
+
+      <button class="hamburger" id="navToggle" aria-expanded="false" aria-controls="mainNav" aria-label="展开导航菜单">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="主导航">
+        <a href="#featured">精选内容</a>
+        <a href="#videos">视频专区</a>
+        <a href="#topics">专题企划</a>
+        <a href="#authors">创作者</a>
+        <a href="#voices">用户口碑</a>
+        <a href="#about">品牌解析</a>
+        <a href="#news">企业动态</a>
+      </nav>
+
+      <form class="search-box" id="searchForm" role="search">
+        <label class="sr-only" for="searchInput">站内搜索</label>
+        <input id="searchInput" type="search" placeholder="搜故事、作者、专题" autocomplete="off">
+        <button type="submit">搜索</button>
+      </form>
+    </div>
+  </header>
+</div>
+
+<main id="top">
+
+  <!-- S2 品牌首屏（4:6 大幅图文） -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <span class="hero-badge"><i></i>官方网站 · 家庭题材视频品牌</span>
+        <h1 id="heroTitle">全家一家亲小说<span class="hl">官网</span>，把一家人的故事拍成影像</h1>
+        <p class="hero-lead">我们是一家持续运营家庭题材内容的视频企业，用原创短片与连载故事，记录餐桌、楼道、旧院落里真实发生过的温度。</p>
+        <p class="hero-intro">作为深耕家庭叙事垂直领域的品牌平台，全家一家亲小说官方网站汇聚了近千位家庭生活创作者，以高清正版内容与专业剪辑标准，搭建起从投稿、上传、评选到下载分享的完整内容生态。我们相信，普通人的日常同样值得被认真拍摄。</p>
+        <div class="hero-stats">
+          <div class="hero-stat"><b data-count="1860">0</b><span>原创视频作品</span></div>
+          <div class="hero-stat"><b data-count="920">0</b><span>签约创作者</span></div>
+          <div class="hero-stat"><b data-count="37">0</b><span>连载专栏</span></div>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#videos">进入视频专区</a>
+          <button class="btn btn-ghost" type="button" data-open="submitModal">投稿参与计划</button>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="frame">
+          <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 550'%3E%3Cdefs%3E%3ClinearGradient id='s' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23e3f0eb'/%3E%3Cstop offset='1' stop-color='%23cfe4dc'/%3E%3C/linearGradient%3E%3ClinearGradient id='w' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f9d9a0'/%3E%3Cstop offset='1' stop-color='%23e0a437'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='800' height='550' fill='url(%23s)'/%3E%3Crect x='0' y='360' width='800' height='190' fill='%2396b7a9' opacity='.45'/%3E%3Ccircle cx='648' cy='104' r='54' fill='url(%23w)' opacity='.9'/%3E%3Crect x='86' y='212' width='330' height='188' rx='10' fill='%23fff' opacity='.85'/%3E%3Crect x='104' y='234' width='120' height='86' rx='6' fill='%23bcd9cf'/%3E%3Crect x='240' y='234' width='158' height='30' rx='5' fill='%238a6a45' opacity='.65'/%3E%3Crect x='240' y='276' width='120' height='12' rx='6' fill='%23a8c6bb'/%3E%3Crect x='240' y='300' width='150' height='12' rx='6' fill='%23a8c6bb'/%3E%3Crect x='104' y='336' width='294' height='40' rx='8' fill='%23f0e6d6'/%3E%3Cg%3E%3Ccircle cx='452' cy='330' r='26' fill='%230e6b5c'/%3E%3Cpath d='M418 432c0-24 15-38 34-38s34 14 34 38z' fill='%230a4f44'/%3E%3C/g%3E%3Cg%3E%3Ccircle cx='536' cy='352' r='20' fill='%23e0a437'/%3E%3Cpath d='M510 432c0-19 12-30 26-30s26 11 26 30z' fill='%23c8901f'/%3E%3C/g%3E%3Cg%3E%3Ccircle cx='610' cy='364' r='15' fill='%238a6a45'/%3E%3Cpath d='M590 432c0-15 9-23 20-23s20 8 20 23z' fill='%236d5236'/%3E%3C/g%3E%3Crect x='0' y='430' width='800' height='6' fill='%230e6b5c' opacity='.25'/%3E%3C/svg%3E" alt="全家一家亲小说首屏主视觉：三代人围坐在客厅餐桌旁共读家庭手记" width="800" height="550">
+        </div>
+        <div class="hero-float">
+          <span class="dot" aria-hidden="true"></span>
+          <span>
+            <b>正在更新 · 连载专栏</b>
+            <span>《楼道里的第四户》第 9 章</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S3 精选内容入口 -->
+  <section class="sec" id="featured" aria-labelledby="featuredTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="sec-kicker">Featured 精品内容</span>
+          <h2 id="featuredTitle">本周焦点：全家一家亲小说精选推荐</h2>
+          <p class="sec-desc">由编辑部与社区共同推选的家庭题材原创短片，重点条目配封面，更多内容以文字索引形式呈现，便于快速了解。</p>
+        </div>
+        <a class="link-more" href="#videos">全部视频 →</a>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-main">
+          <div class="cover thumb">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 405'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%231d5b4f'/%3E%3Cstop offset='1' stop-color='%230a3d34'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='720' height='405' fill='url(%23a)'/%3E%3Ccircle cx='580' cy='86' r='44' fill='%23f7c86b' opacity='.85'/%3E%3Crect x='60' y='150' width='360' height='196' rx='12' fill='%23f7f3ea' opacity='.94'/%3E%3Crect x='84' y='176' width='140' height='96' rx='8' fill='%23b7d3c9'/%3E%3Crect x='244' y='176' width='152' height='18' rx='5' fill='%238a6a45'/%3E%3Crect x='244' y='208' width='112' height='12' rx='6' fill='%23a9c6bc'/%3E%3Crect x='244' y='232' width='140' height='12' rx='6' fill='%23a9c6bc'/%3E%3Crect x='84' y='292' width='312' height='32' rx='7' fill='%23eadfc9'/%3E%3Cg%3E%3Ccircle cx='486' cy='248' r='30' fill='%23e0a437'/%3E%3Cpath d='M448 372c0-28 17-44 38-44s38 16 38 44z' fill='%23c8901f'/%3E%3C/g%3E%3Cg%3E%3Ccircle cx='576' cy='272' r='23' fill='%23e8f1ec'/%3E%3Cpath d='M548 372c0-22 13-34 28-34s28 12 28 34z' fill='%23cfe4dc'/%3E%3C/g%3E%3C/svg%3E" alt="焦点内容《餐桌边的三代人》封面：祖辈与孩子在长桌前整理旧相册" width="720" height="405">
+          </div>
+          <div class="body">
+            <div class="tag-row"><span class="tag green">本周焦点</span><span class="tag amber">连载中</span><span class="tag">人物访谈</span></div>
+            <h3>《餐桌边的三代人》第 12 集：一碗汤里藏着的三代口味</h3>
+            <p>本集走进创作者「南巷阿姨」家的厨房，记录她与母亲、女儿围绕一道老汤展开的挑选、争执与和解。镜头没有刻意煽情，只是把切菜声、锅盖声与沉默一并留下。播出三日，社区留言超过两千条，许多观众上传了自己家的同款菜谱。</p>
+            <div class="meta-line">
+              <svg class="avatar-xs" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#8a6a45"/><text x="20" y="26" text-anchor="middle" font-size="16" fill="#fff" font-family="sans-serif">南</text></svg>
+              <span>南巷阿姨</span><span>·</span><span>1 月 18 日</span><span>·</span><span>播放 <b class="count-num">12.6 万</b></span><span>·</span><span>收藏 8,402</span>
+            </div>
+          </div>
+        </article>
+
+        <div class="feature-side">
+          <article class="mini-card">
+            <div class="thumb">
+              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%23f4ede2'/%3E%3Crect x='30' y='58' width='140' height='94' rx='8' fill='%23fff'/%3E%3Crect x='46' y='74' width='108' height='38' rx='5' fill='%23cfe4dc'/%3E%3Crect x='46' y='122' width='72' height='12' rx='6' fill='%23a8c6bb'/%3E%3Ccircle cx='152' cy='52' r='18' fill='%23e0a437'/%3E%3C/svg%3E" alt="《旧屋新灯》封面缩略图：翻新的老屋窗口与一盏点亮的灯" width="200" height="200">
+            </div>
+            <div>
+              <h3>《旧屋新灯》：把老宅翻新拍成 8 分钟</h3>
+              <p>父子二人三个月改造记录，附施工节奏与预算表。</p>
+            </div>
+          </article>
+          <article class="mini-card">
+            <div class="thumb">
+              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%231d5b4f'/%3E%3Ccircle cx='70' cy='80' r='26' fill='%23f7c86b'/%3E%3Ccircle cx='128' cy='80' r='26' fill='%23cfe4dc'/%3E%3Cpath d='M40 168c0-28 26-44 60-44s60 16 60 44' fill='none' stroke='%23ffffff' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E" alt="《姐妹的周末》封面缩略图：两位女性并肩笑谈的剪影" width="200" height="200">
+            </div>
+            <div>
+              <h3>姐妹的周末：一场没有台词的对话</h3>
+              <p>双人合拍实验短片，社区口碑评分 9.1。</p>
+            </div>
+          </article>
+          <article class="mini-card">
+            <div class="thumb">
+              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%23f9efe0'/%3E%3Crect x='26' y='40' width='148' height='120' rx='8' fill='%23ffffff' stroke='%238a6a45' stroke-width='3'/%3E%3Crect x='44' y='62' width='60' height='8' rx='4' fill='%23e0a437'/%3E%3Crect x='44' y='82' width='112' height='8' rx='4' fill='%23d8cfbf'/%3E%3Crect x='44' y='102' width='96' height='8' rx='4' fill='%23d8cfbf'/%3E%3Crect x='44' y='122' width='72' height='8' rx='4' fill='%23d8cfbf'/%3E%3C/svg%3E" alt="《家书计划》封面缩略图：摊开的信纸与手写标题" width="200" height="200">
+            </div>
+            <div>
+              <h3>家书计划：替 60 个家庭读一封信</h3>
+              <p>公益共创企划，已开放第三批报名与投稿。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- M3 热门视频流（单列图文列表） -->
+  <section class="sec" id="videos" aria-labelledby="videosTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="sec-kicker">Videos 视频专区</span>
+          <h2 id="videosTitle">全家一家亲小说视频专区 · 社区正在看</h2>
+          <p class="sec-desc">以文字条目为主的视频索引，标注作者、标签与真实数据。喜欢就点赞、收藏或复制链接分享给家人。</p>
+        </div>
+        <a class="link-more" href="#topics">浏览专题企划 →</a>
+      </div>
+
+      <div class="video-list" id="videoList">
+        <article class="video-item" data-keys="南巷阿姨 餐桌 三代人 人物访谈 连载">
+          <div>
+            <h3>《餐桌边的三代人》特别篇：母亲的账本</h3>
+            <p class="sum">一本记了十七年的买菜账，成了理解一个家庭消费观与情感表达的入口。创作者逐页翻读，并邀请女儿做同题回应。</p>
+            <div class="tag-row"><span class="tag green">人物访谈</span><span class="tag">日常记录</span><span class="tag amber">品牌故事</span></div>
+            <div class="meta-line"><span>南巷阿姨</span><span>·</span><span>播放 <b class="count-num">12.6 万</b></span><span>·</span><span>点赞 <b class="count-num">9,318</b></span><span>·</span><span>收藏 8,402</span></div>
+          </div>
+          <div class="video-ops">
+            <button class="icon-btn like" type="button" aria-label="点赞这条视频" data-count="9318">♥</button>
+            <button class="icon-btn heart" type="button" aria-label="收藏这条视频">☆</button>
+            <button class="icon-btn copy" type="button" aria-label="复制这条视频的链接">⧉</button>
+          </div>
+        </article>
+
+        <article class="video-item" data-keys="老屋 翻新 父子 实用技巧 家居收纳">
+          <div>
+            <h3>《旧屋新灯》：父子三人的老宅翻新记录</h3>
+            <p class="sum">从水电改造到旧门打磨，八分钟走完三个月的施工节奏，片尾附上完整预算表与踩坑清单，适合准备动工的家庭参考。</p>
+            <div class="tag-row"><span class="tag">实用技巧</span><span class="tag green">家居收纳</span><span class="tag">经验分享</span></div>
+            <div class="meta-line"><span>一木工坊</span><span>·</span><span>播放 <b class="count-num">8.9 万</b></span><span>·</span><span>点赞 <b class="count-num">6,204</b></span><span>·</span><span>收藏 5,117</span></div>
+          </div>
+          <div class="video-ops">
+            <button class="icon-btn like" type="button" aria-label="点赞这条视频" data-count="6204">♥</button>
+            <button class="icon-btn heart" type="button" aria-label="收藏这条视频">☆</button>
+            <button class="icon-btn copy" type="button" aria-label="复制这条视频的链接">⧉</button>
+          </div>
+        </article>
+
+        <article class="video-item" data-keys="姐妹 周末 合拍 情感故事 治愈影像">
+          <div>
+            <h3>姐妹的周末：一场没有台词的对话</h3>
+            <p class="sum">两位女性用眼神与动作完成整段叙事，镜头在菜市场、公交站与阳台之间切换，探索家庭关系中不必说出口的部分。</p>
+            <div class="tag-row"><span class="tag">治愈影像</span><span class="tag amber">艺术美学</span><span class="tag">情感故事</span></div>
+            <div class="meta-line"><span>拾光双人组</span><span>·</span><span>播放 <b class="count-num">7.3 万</b></span><span>·</span><span>点赞 <b class="count-num">5,880</b></span><span>·</span><span>收藏 4,651</span></div>
+          </div>
+          <div class="video-ops">
+            <button class="icon-btn like" type="button" aria-label="点赞这条视频" data-count="5880">♥</button>
+            <button class="icon-btn heart" type="button" aria-label="收藏这条视频">☆</button>
+            <button class="icon-btn copy" type="button" aria-label="复制这条视频的链接">⧉</button>
+          </div>
+        </article>
+
+        <article class="video-item" data-keys="家书 公益 共创 情感故事 投稿">
+          <div>
+            <h3>家书计划：替 60 个家庭读一封信</h3>
+            <p class="sum">公益共创企划的第二批成果。陌生人替忙碌的子女念出写给父母的长信，录制现场多次停顿，但没有剪掉那些空白。</p>
+            <div class="tag-row"><span class="tag">情感故事</span><span class="tag green">投稿精选</span><span class="tag">品牌故事</span></div>
+            <div class="meta-line"><span>家书计划组</span><span>·</span><span>播放 <b class="count-num">6.1 万</b></span><span>·</span><span>点赞 <b class="count-num">4,762</b></span><span>·</span><span>收藏 3,988</span></div>
+          </div>
+          <div class="video-ops">
+            <button class="icon-btn like" type="button" aria-label="点赞这条视频" data-count="4762">♥</button>
+            <button class="icon-btn heart" type="button" aria-label="收藏这条视频">☆</button>
+            <button class="icon-btn copy" type="button" aria-label="复制这条视频的链接">⧉</button>
+          </div>
+        </article>
+
+        <article class="video-item" data-keys="厨房 母女 美食烹饪 教程干货 日常记录">
+          <div>
+            <h3>母女厨房：三道菜的接力与交接</h3>
+            <p class="sum">母亲掌勺，女儿负责记录与提问。影片把「放多少盐」这样的日常争执拍成了代际沟通的样本，并附上三道菜的分步做法。</p>
+            <div class="tag-row"><span class="tag">美食烹饪</span><span class="tag">教程干货</span><span class="tag green">日常记录</span></div>
+            <div class="meta-line"><span>阿棠厨房</span><span>·</span><span>播放 <b class="count-num">5.4 万</b></span><span>·</span><span>点赞 <b class="count-num">3,915</b></span><span>·</span><span>收藏 3,220</span></div>
+          </div>
+          <div class="video-ops">
+            <button class="icon-btn like" type="button" aria-label="点赞这条视频" data-count="3915">♥</button>
+            <button class="icon-btn heart" type="button" aria-label="收藏这条视频">☆</button>
+            <button class="icon-btn copy" type="button" aria-label="复制这条视频的链接">⧉</button>
+          </div>
+        </article>
+
+        <article class="video-item" data-keys="楼道 邻里 城市探索 在地文化 连载">
+          <div>
+            <h3>楼道里的第四户：一栋老楼的七个人</h3>
+            <p class="sum">连载专栏的最新一章，把镜头对准了搬走多年又回来看房的老邻居。没有采访提纲，只有一场在楼梯口自然发生的谈话。</p>
+            <div class="tag-row"><span class="tag green">城市探索</span><span class="tag">在地文化</span><span class="tag amber">连载专栏</span></div>
+            <div class="meta-line"><span>楼道观察员</span><span>·</span><span>播放 <b class="count-num">4.8 万</b></span><span>·</span><span>点赞 <b class="count-num">3,404</b></span><span>·</span><span>收藏 2,976</span></div>
+          </div>
+          <div class="video-ops">
+            <button class="icon-btn like" type="button" aria-label="点赞这条视频" data-count="3404">♥</button>
+            <button class="icon-btn heart" type="button" aria-label="收藏这条视频">☆</button>
+            <button class="icon-btn copy" type="button" aria-label="复制这条视频的链接">⧉</button>
+          </div>
+        </article>
+      </div>
+      <p class="sec-desc" id="searchStatus" style="margin-top:22px;font-size:.82rem" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- M4 专题企划 -->
+  <section class="sec" id="topics" aria-labelledby="topicsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="sec-kicker">Projects 专题企划</span>
+          <h2 id="topicsTitle">家庭题材专题企划 · 全家一家亲小说持续运营中</h2>
+          <p class="sec-desc">三个长期更新的企划栏目，围绕代际沟通、居住空间与家庭记忆展开，欢迎创作者报名参与共创与比赛。</p>
+        </div>
+      </div>
+      <div class="topic-grid">
+        <article class="topic-card">
+          <div class="cover thumb">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 270'%3E%3Crect width='480' height='270' fill='%230e6b5c'/%3E%3Crect x='40' y='60' width='150' height='150' rx='10' fill='%23f7f3ea' opacity='.92'/%3E%3Crect x='62' y='84' width='106' height='52' rx='6' fill='%23b7d3c9'/%3E%3Crect x='62' y='150' width='80' height='10' rx='5' fill='%23c9a97a'/%3E%3Crect x='62' y='170' width='100' height='10' rx='5' fill='%23c9a97a'/%3E%3Ccircle cx='310' cy='110' r='28' fill='%23f7c86b'/%3E%3Ccircle cx='382' cy='126' r='22' fill='%23cfe4dc'/%3E%3Cpath d='M262 226c0-26 22-42 48-42s48 16 48 42z' fill='%23f7f3ea' opacity='.9'/%3E%3C/svg%3E" alt="专题「餐桌边」封面：白色圆桌与两盏暖光吊灯" width="480" height="270">
+            <span class="topic-badge">更新至 12 集</span>
+          </div>
+          <div class="body">
+            <h3>专题一：餐桌边</h3>
+            <p class="sum">用一顿饭的时间，记录一个家庭最近的矛盾与和解。每集聚焦一个真实家庭，拍摄一次完整的共餐过程。</p>
+            <ul class="topic-items">
+              <li>第 12 集：一碗汤里的三代口味</li>
+              <li>第 11 集：不来吃饭的父亲</li>
+              <li>第 10 集：年夜饭分工表</li>
+            </ul>
+            <p class="topic-status">状态：连载中 · 开放投稿</p>
+          </div>
+        </article>
+
+        <article class="topic-card">
+          <div class="cover thumb">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 270'%3E%3Crect width='480' height='270' fill='%23f4ede2'/%3E%3Crect x='30' y='150' width='420' height='90' fill='%2396b7a9' opacity='.5'/%3E%3Cpath d='M90 150V96l70-38 70 38v54z' fill='%23ffffff' stroke='%238a6a45' stroke-width='3'/%3E%3Crect x='126' y='112' width='42' height='38' fill='%23f7c86b'/%3E%3Cpath d='M280 150V86l60 44 60-44v64z' fill='%23cfe4dc' stroke='%230e6b5c' stroke-width='3'/%3E%3Ccircle cx='404' cy='80' r='24' fill='%23e0a437' opacity='.8'/%3E%3C/svg%3E" alt="专题「旧屋新灯」封面：两栋并排的老房子与改造后的灯窗" width="480" height="270">
+            <span class="topic-badge">更新至 8 集</span>
+          </div>
+          <div class="body">
+            <h3>专题二：旧屋新灯</h3>
+            <p class="sum">关注家庭居住空间的改造与收纳，把预算、工期与取舍讲清楚，让「家」的变化可以被学习与复制。</p>
+            <ul class="topic-items">
+              <li>第 8 集：十二平米的老厨房</li>
+              <li>第 7 集：给父母房间加一盏夜灯</li>
+              <li>第 6 集：老衣柜修复三日</li>
+            </ul>
+            <p class="topic-status">状态：每周更新 · 附施工清单</p>
+          </div>
+        </article>
+
+        <article class="topic-card">
+          <div class="cover thumb">
+            <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 480 270'%3E%3Crect width='480' height='270' fill='%231d5b4f'/%3E%3Crect x='86' y='58' width='150' height='176' rx='6' fill='%23f7f3ea' transform='rotate(-5 161 146)'/%3E%3Crect x='252' y='64' width='140' height='172' rx='6' fill='%23f9efe0' transform='rotate(4 322 150)'/%3E%3Cg stroke='%238a6a45' stroke-width='4' opacity='.55'%3E%3Cpath d='M108 96h108M108 122h96M108 148h104M108 174h80'/%3E%3Cpath d='M272 104h100M272 130h88M272 156h96M272 182h70'/%3E%3C/g%3E%3Ccircle cx='420' cy='60' r='22' fill='%23f7c86b'/%3E%3C/svg%3E" alt="专题「家书计划」封面：两封摊开的信件与手写行格" width="480" height="270">
+            <span class="topic-badge">第三批报名中</span>
+          </div>
+          <div class="body">
+            <h3>专题三：家书计划</h3>
+            <p class="sum">公益共创栏目，替不擅长表达的家庭成员写一封信、读一封信，并拍摄成短纪录片，已累计收录 60 个家庭。</p>
+            <ul class="topic-items">
+              <li>第二批：替 60 个家庭读一封信</li>
+              <li>特别篇：写给十年后的女儿</li>
+              <li>共创手册：如何拍一封家书</li>
+            </ul>
+            <p class="topic-status">状态：开放报名 · 需提交选题</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- S5 创作者矩阵（双列简介） -->
+  <section class="sec" id="authors" aria-labelledby="authorsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="sec-kicker">Creators 创作者</span>
+          <h2 id="authorsTitle">全家一家亲小说的创作者们</h2>
+          <p class="sec-desc">平台坚持与真实生活者合作。以下五位创作者长期供稿，覆盖家庭叙事、居住改造、地方饮食与代际访谈等方向。</p>
+        </div>
+        <a class="link-more" href="#voices">看用户如何评价 →</a>
+      </div>
+      <div class="author-grid">
+        <article class="author-card">
+          <div class="avatar">
+            <svg viewBox="0 0 64 64" role="img" aria-label="创作者南巷阿姨头像"><rect width="64" height="64" fill="#8a6a45"/><circle cx="32" cy="25" r="12" fill="#f7d7b0"/><path d="M12 64c0-12 9-19 20-19s20 7 20 19z" fill="#0e6b5c"/><text x="32" y="30" text-anchor="middle" font-size="12" fill="#5c3f22" font-family="sans-serif">南</text></svg>
+          </div>
+          <div>
+            <h3>南巷阿姨 <span class="field">家庭叙事</span></h3>
+            <p class="bio">在南方老城区长大，做了十二年中学语文老师。擅长把厨房与餐桌上的小事整理成长镜头，坚持不用旁白，让画面自己说话。她的连载《餐桌边的三代人》已更新十二集。</p>
+            <div class="author-data"><span><b>46</b>作品</span><span><b>18.2 万</b>粉丝</span></div>
+            <button class="author-more" type="button" data-author="南巷阿姨｜家庭叙事创作者。代表作《餐桌边的三代人》连载十二集，擅长以无旁白的观察式镜头记录代际生活，作品累计播放超过 320 万。">查看作者档案</button>
+          </div>
+        </article>
+
+        <article class="author-card">
+          <div class="avatar">
+            <svg viewBox="0 0 64 64" role="img" aria-label="创作者一木工坊头像"><rect width="64" height="64" fill="#cfe4dc"/><rect x="16" y="18" width="32" height="28" rx="4" fill="#0e6b5c"/><path d="M24 46h16v8H24z" fill="#8a6a45"/><circle cx="32" cy="32" r="6" fill="#f7c86b"/></svg>
+          </div>
+          <div>
+            <h3>一木工坊 <span class="field">居住改造</span></h3>
+            <p class="bio">一个三人小团队，主做旧宅修缮与家具修复。视频里习惯把工序、用料和费用逐项列出，被观众称为「可以照着做的改造频道」。他们相信改造的不是房子，而是一家人的相处方式。</p>
+            <div class="author-data"><span><b>31</b>作品</span><span><b>12.6 万</b>粉丝</span></div>
+            <button class="author-more" type="button" data-author="一木工坊｜居住改造团队。专注旧宅修缮与家具修复，作品以工序清晰、预算透明见长，《旧屋新灯》专题已更新八集。">查看作者档案</button>
+          </div>
+        </article>
+
+        <article class="author-card">
+          <div class="avatar">
+            <svg viewBox="0 0 64 64" role="img" aria-label="创作者拾光双人组头像"><rect width="64" height="64" fill="#1d5b4f"/><circle cx="24" cy="26" r="10" fill="#f7c86b"/><circle cx="42" cy="26" r="10" fill="#cfe4dc"/><path d="M8 60c0-10 7-16 16-16s16 6 16 16z" fill="#e0a437" opacity=".7"/><path d="M30 60c0-9 7-15 15-15s15 6 15 15z" fill="#f7f3ea" opacity=".75"/></svg>
+          </div>
+          <div>
+            <h3>拾光双人组 <span class="field">实验短片</span></h3>
+            <p class="bio">两位大学同学组成的双人创作组合，一个拍摄一个剪辑。偏爱无台词与自然光的表达方式，作品常以家庭片段为素材，探索情绪如何在不解释的情况下被看见。</p>
+            <div class="author-data"><span><b>24</b>作品</span><span><b>9.8 万</b>粉丝</span></div>
+            <button class="author-more" type="button" data-author="拾光双人组｜实验短片组合。擅长无台词与自然光影像，《姐妹的周末》获社区口碑高分，多次参与平台专题共创。">查看作者档案</button>
+          </div>
+        </article>
+
+        <article class="author-card">
+          <div class="avatar">
+            <svg viewBox="0 0 64 64" role="img" aria-label="创作者阿棠厨房头像"><rect width="64" height="64" fill="#e0a437"/><circle cx="32" cy="24" r="11" fill="#fff4e0"/><path d="M12 62c0-12 9-19 20-19s20 7 20 19z" fill="#8a6a45"/><path d="M26 40h12v8H26z" fill="#fff"/></svg>
+          </div>
+          <div>
+            <h3>阿棠厨房 <span class="field">家庭饮食</span></h3>
+            <p class="bio">从母亲那里接手了一本手写菜谱，也接手了她的厨房习惯。视频以「一道菜一个人」为结构，把做法、口味与讲述人的记忆放在一起，是平台美食类内容长期口碑前列的创作者。</p>
+            <div class="author-data"><span><b>58</b>作品</span><span><b>21.4 万</b>粉丝</span></div>
+            <button class="author-more" type="button" data-author="阿棠厨房｜家庭饮食创作者。以手写菜谱为线索拍摄家庭菜，作品强调做法可复制与讲述真实，长期位列平台美食类口碑榜前列。">查看作者档案</button>
+          </div>
+        </article>
+
+        <article class="author-card">
+          <div class="avatar">
+            <svg viewBox="0 0 64 64" role="img" aria-label="创作者楼道观察员头像"><rect width="64" height="64" fill="#5c6b64"/><rect x="14" y="14" width="36" height="36" rx="3" fill="#f7f3ea"/><rect x="22" y="22" width="10" height="10" fill="#0e6b5c"/><rect x="36" y="22" width="10" height="10" fill="#0e6b5c"/><rect x="22" y="36" width="10" height="6" fill="#8a6a45"/><rect x="36" y="36" width="10" height="6" fill="#8a6a45"/></svg>
+          </div>
+          <div>
+            <h3>楼道观察员 <span class="field">城市邻里</span></h3>
+            <p class="bio">住在老小区，喜欢在楼道与院子里听人聊天。他把邻里关系拍成连载，每一章只讲一两个人，不回避琐碎与误解，被社区评价为「最不像短视频的短视频」。</p>
+            <div class="author-data"><span><b>19</b>作品</span><span><b>7.2 万</b>粉丝</span></div>
+            <button class="author-more" type="button" data-author="楼道观察员｜城市邻里记录者。连载《楼道里的第四户》聚焦老小区人物关系，以自然发生的对话为主，作品真实性广受好评。">查看作者档案</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- S6 用户评价（引用摘录 + 双列短评） -->
+  <section class="sec" id="voices" aria-labelledby="voicesTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="sec-kicker">Voices 用户口碑</span>
+          <h2 id="voicesTitle">观众与创作者怎么评价全家一家亲小说</h2>
+          <p class="sec-desc">真实的社区留言摘录，长度与角度各不相同，都是对内容生态与观看体验的直接反馈。</p>
+        </div>
+      </div>
+
+      <div class="quote-band">
+        <blockquote>「不是因为拍得多好才一直看，而是因为它肯把那些平常说不出口的部分留下来。我妈第一次主动跟我一起看完了一整集。」</blockquote>
+        <cite>—— 社区用户 @晚归的灯，观看《餐桌边的三代人》后留言</cite>
+      </div>
+
+      <div class="comment-grid">
+        <article class="comment-card">
+          <div class="ch">
+            <svg class="avatar-xs" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#0e6b5c"/><text x="20" y="26" text-anchor="middle" font-size="15" fill="#fff" font-family="sans-serif">林</text></svg>
+            <b>林间小宅</b><span class="stars">★★★★★</span>
+          </div>
+          <p>《旧屋新灯》的预算表是真的能用。我照着做了厨房收纳，省下将近两千块，还把妈妈留下来的旧柜子留住了。</p>
+        </article>
+        <article class="comment-card">
+          <div class="ch">
+            <svg class="avatar-xs" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#e0a437"/><text x="20" y="26" text-anchor="middle" font-size="15" fill="#fff" font-family="sans-serif">周</text></svg>
+            <b>周末不加班</b><span class="stars">★★★★★</span>
+          </div>
+          <p>画质和声音都很稳，高清不是噱头。晚上一个人看也不觉得吵，适合放在客厅当背景，又不至于让人分心。</p>
+        </article>
+        <article class="comment-card">
+          <div class="ch">
+            <svg class="avatar-xs" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#8a6a45"/><text x="20" y="26" text-anchor="middle" font-size="15" fill="#fff" font-family="sans-serif">阿</text></svg>
+            <b>阿棠的老观众</b><span class="stars">★★★★☆</span>
+          </div>
+          <p>做法讲得细，但偶尔节奏慢了点，希望后面能出十分钟以内的精简版，方便在通勤路上看。</p>
+        </article>
+        <article class="comment-card">
+          <div class="ch">
+            <svg class="avatar-xs" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#1d5b4f"/><text x="20" y="26" text-anchor="middle" font-size="15" fill="#fff" font-family="sans-serif">三</text></svg>
+            <b>三点半的猫</b><span class="stars">★★★★★</span>
+          </div>
+          <p>第一次投稿就被选中做成合辑，编辑改稿意见写得非常具体，不是那种只回一句「继续努力」的敷衍。</p>
+        </article>
+        <article class="comment-card">
+          <div class="ch">
+            <svg class="avatar-xs" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#5c6b64"/><text x="20" y="26" text-anchor="middle" font-size="15" fill="#fff" font-family="sans-serif">老</text></svg>
+            <b>老楼住户</b><span class="stars">★★★★★</span>
+          </div>
+          <p>《楼道里的第四户》拍的就是我们这种小区。看完给隔壁送了碗汤，虽然有点不好意思，但确实想说声谢谢。</p>
+        </article>
+        <article class="comment-card">
+          <div class="ch">
+            <svg class="avatar-xs" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#127a68"/><text x="20" y="26" text-anchor="middle" font-size="15" fill="#fff" font-family="sans-serif">陈</text></svg>
+            <b>陈老师拍家庭</b><span class="stars">★★★★☆</span>
+          </div>
+          <p>作为从业者说一句：这个平台的专题企划思路清楚，投稿入口和评选规则都公开，愿意长期参与。</p>
+        </article>
+        <article class="comment-card">
+          <div class="ch">
+            <svg class="avatar-xs" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" fill="#c8901f"/><text x="20" y="26" text-anchor="middle" font-size="15" fill="#fff" font-family="sans-serif">一</text></svg>
+            <b>一碗热汤</b><span class="stars">★★★★★</span>
+          </div>
+          <p>搜索很好用，输入「饺子」能直接找到三个专题合集，不用翻很久。希望以后能支持按作者筛选。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- M15 关键词解析 -->
+  <section class="sec" id="about" aria-labelledby="aboutTitle">
+    <div class="wrap">
+      <div class="analysis">
+        <div class="analysis-grid">
+          <div>
+            <span class="sec-kicker">Insight 品牌解析</span>
+            <h2 id="aboutTitle">关于「全家一家亲小说」：一个视频品牌的内容方法论</h2>
+            <p>「全家一家亲小说」并不是一个单纯的文字栏目名，而是一个以家庭关系为母题、以视频为主要载体的内容品牌。它的核心判断是：家庭故事并不缺少素材，缺少的是被认真记录的机会与稳定的呈现方式。</p>
+
+            <h3><span class="no">01</span>为什么以家庭作为垂直领域</h3>
+            <p>家庭是绝大多数人最早接触的社会单位。餐桌上的口味差异、旧屋里的物品取舍、邻里之间的分寸感，这些经验几乎人人都有，却很少被系统拍摄。全家一家亲小说把这类经验当作长期选题池，用短片、连载与访谈三种形式交替呈现，避免题材被消耗。</p>
+            <p>在这个定位下，平台并不追求话题爆点，而是追求可回看性。一集内容如果半年后仍能被一个家庭拿出来讨论，编辑部就认为它成立。这种标准也决定了剪辑节奏偏缓、旁白偏少、信息以画面与现场声为主。</p>
+
+            <h3><span class="no">02</span>从文字到视频：连载结构如何成立</h3>
+            <p>品牌早期以文字故事为主，积累了完整的角色与时间线，随后迁入视频形态。连载的优势在于可以容纳变化：一个人物在不同集数里的态度会松动，家庭关系也会有反复。相比单条爆款，连载要求创作者具备持续运营能力，因此平台配套了选题会、剪辑工作坊与季度评选。</p>
+            <p>观众也因此形成追更习惯。评论区常出现「这集她终于开口了」这样的讨论，说明叙事结构在起作用。平台把这些讨论整理成回访清单，反馈给创作者用于下一集调整。</p>
+          </div>
+
+          <aside class="analysis-aside">
+            <h3>平台坚持的几条原则</h3>
+            <ul>
+              <li>原创优先：投稿需确认素材与音乐版权，平台提供正版素材库支持</li>
+              <li>高清标准：默认 1080P 起，长镜头允许适度降码率但要求声音干净</li>
+              <li>专业协作：每季度开放剪辑工作坊，由编辑部与资深创作者带班</li>
+              <li>社区共建：专题选题公开投票，年度比赛设新人组与家庭组</li>
+              <li>社会责任：家书计划为公益共创，不设商业投放</li>
+            </ul>
+            <h3 style="margin-top:26px">可以在这里做什么</h3>
+            <ul>
+              <li>观看连载与专题，下载官方发布的创作攻略</li>
+              <li>上传作品参与投稿，报名季度比赛与共创挑战</li>
+              <li>关注创作者，收藏内容并在社区留下评价</li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S7 辅助区：企业动态 + 合作 + FAQ -->
+  <section class="sec" id="news" aria-labelledby="newsTitle">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="sec-kicker">Updates 企业动态</span>
+          <h2 id="newsTitle">全家一家亲小说企业动态与官方发布</h2>
+          <p class="sec-desc">品牌资讯、内容更新与社区活动公告，均以此处为官方发布渠道。</p>
+        </div>
+      </div>
+
+      <div class="split-2">
+        <div>
+          <ul class="timeline-list">
+            <li>
+              <time>11 月 26 日</time>
+              <div><h3>年度征稿「我家的年味」开放报名</h3><p>面向所有注册创作者，提交 3 至 8 分钟家庭题材短片，截稿 12 月 20 日，入围作品将进入跨年专题。</p></div>
+            </li>
+            <li>
+              <time>11 月 18 日</time>
+              <div><h3>创作者扶持计划第三期上线</h3><p>新增剪辑协作与声音后期支持，本期开放 120 个名额，可在投稿入口提交作品与创作说明。</p></div>
+            </li>
+            <li>
+              <time>11 月 9 日</time>
+              <div><h3>《餐桌边的三代人》第十二集上线</h3><p>同步开放幕后花絮与菜谱下载，社区讨论区已建立专题楼层。</p></div>
+            </li>
+            <li>
+              <time>10 月 30 日</time>
+              <div><h3>家书计划第二批成果发布</h3><p>共收录 60 个家庭的来信，影片与原文已归档，第三批报名预计于十二月开放。</p></div>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 style="font-size:1rem;margin-bottom:14px">合作机构与伙伴</h3>
+          <div class="partner-grid">
+            <div class="partner-card"><i style="background:#0e6b5c">社</i>社区文化中心</div>
+            <div class="partner-card"><i style="background:#c8901f">图</i>城市图书馆</div>
+            <div class="partner-card"><i style="background:#5c6b64">影</i>独立影像社</div>
+            <div class="partner-card"><i style="background:#8a6a45">学</i>家庭教育学会</div>
+          </div>
+
+          <h3 style="font-size:1rem;margin:30px 0 14px">常见问题</h3>
+          <div class="faq">
+            <details>
+              <summary>投稿需要满足什么条件？</summary>
+              <div class="ans">作品需为原创或已获得完整授权，时长建议 3 至 15 分钟，画面清晰、声音可辨。家庭题材优先，是否使用平台素材不影响评审。</div>
+            </details>
+            <details>
+              <summary>可以下载视频用于家庭内部观看吗？</summary>
+              <div class="ans">官方发布的部分作品提供下载入口，仅限个人与家庭内部非商业用途。请勿二次上传至其他平台或用于商业放映。</div>
+            </details>
+            <details>
+              <summary>如何参与季度比赛？</summary>
+              <div class="ans">在投稿入口选择「比赛报名」，填写主题、时长与创作说明。评审由编辑部与社区投票共同组成，结果在动态栏公布。</div>
+            </details>
+            <details>
+              <summary>专题企划的选题由谁决定？</summary>
+              <div class="ans">由编辑部提出候选方向，社区投票后确定。创作者也可提交自荐选题，通过评估后进入共创流程。</div>
+            </details>
+            <details>
+              <summary>平台对画面与剪辑有硬性标准吗？</summary>
+              <div class="ans">建议 1080P 及以上，横竖屏均可。长镜头允许存在，但需要保证可听清现场声；使用外部音乐需提供授权说明。</div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- S7 联系投稿 CTA -->
+  <section class="sec" id="join" aria-labelledby="joinTitle">
+    <div class="wrap">
+      <div class="cta-band">
+        <div>
+          <h2 id="joinTitle">把你的家庭故事，交给全家一家亲小说</h2>
+          <p>无论是一段饭桌上的对话、一次老屋改造，还是一封没寄出的信，都可以成为下一集的内容。我们提供选题建议、剪辑协作与正版素材支持，让创作更专注。</p>
+        </div>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <button class="btn btn-primary" type="button" data-open="submitModal">立即投稿</button>
+          <button class="btn btn-ghost" type="button" data-open="shareModal">分享本站</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- 页脚 -->
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="logo">
+          <svg class="logo-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="15" fill="#0e6b5c"/>
+            <circle cx="24" cy="26" r="7" fill="#f7c86b"/>
+            <circle cx="42" cy="26" r="7" fill="#f7c86b"/>
+            <path d="M14 47c0-9 8-14 18-14s18 5 18 14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+          <span><span class="logo-txt">全家一家亲小说</span><small>家庭故事 · 视频官网</small></span>
+        </div>
+        <p>全家一家亲小说官方网站，专注家庭题材原创视频与温情故事内容，持续运营创作者社区与专题企划，为用户提供值得信赖的高清正版观看与投稿体验。</p>
+      </div>
+      <div class="foot-col">
+        <h3>内容</h3>
+        <ul>
+          <li><a href="#featured">精选内容</a></li>
+          <li><a href="#videos">视频专区</a></li>
+          <li><a href="#topics">专题企划</a></li>
+          <li><a href="#authors">创作者名录</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h3>关于</h3>
+        <ul>
+          <li><a href="#about">品牌解析</a></li>
+          <li><a href="#news">企业动态</a></li>
+          <li><a href="#voices">用户口碑</a></li>
+          <li><a href="#join">投稿与联系</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 全家一家亲小说 官方网站 · 版权所有 · 持续运营中</span>
+      <span>浙ICP备2026000000号-1 · 品牌内容由官方发布，转载请注明来源</span>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<!-- 投稿弹窗 -->
+<div class="modal-mask" id="submitModal" role="dialog" aria-modal="true" aria-labelledby="submitTitle">
+  <div class="modal">
+    <button class="modal-close" type="button" data-close aria-label="关闭投稿弹窗">×</button>
+    <h3 id="submitTitle">投稿入口</h3>
+    <p>填写基本信息，编辑部将在 5 个工作日内回复。请不要在投稿中附上他人未授权的素材。</p>
+    <label for="subName">你的昵称</label>
+    <input id="subName" type="text" placeholder="例如：南巷阿姨" autocomplete="off">
+    <label for="subTitle">作品标题</label>
+    <input id="subTitle" type="text" placeholder="例如：餐桌边的第四个人" autocomplete="off">
+    <label for="subDesc">创作说明</label>
+    <textarea id="subDesc" rows="3" placeholder="简述主题、时长与拍摄方式"></textarea>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" type="button" data-close>取消</button>
+      <button class="btn btn-primary" type="button" id="submitSend">提交投稿</button>
+    </div>
+  </div>
+</div>
+
+<!-- 分享弹窗 -->
+<div class="modal-mask" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+  <div class="modal">
+    <button class="modal-close" type="button" data-close aria-label="关闭分享弹窗">×</button>
+    <h3 id="shareTitle">分享全家一家亲小说</h3>
+    <p>把喜欢的家庭故事分享给家人，一起看完再聊聊。</p>
+    <div class="share-row">
+      <button type="button" data-copy-share>复制页面链接</button>
+      <button type="button" data-share="微信">微信</button>
+      <button type="button" data-share="微博">微博</button>
+      <button type="button" data-share="QQ">QQ</button>
+    </div>
+  </div>
+</div>
+
+<!-- 作者弹窗 -->
+<div class="modal-mask" id="authorModal" role="dialog" aria-modal="true" aria-labelledby="authorTitle">
+  <div class="modal">
+    <button class="modal-close" type="button" data-close aria-label="关闭作者弹窗">×</button>
+    <h3 id="authorTitle">作者档案</h3>
+    <p id="authorBody">—</p>
+    <div class="modal-actions">
+      <button class="btn btn-primary" type="button" data-close>知道了</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航 */
+  var navToggle = document.getElementById('navToggle');
+  var mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    var open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    navToggle.setAttribute('aria-label', open ? '收起导航菜单' : '展开导航菜单');
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* Toast */
+  var toastEl = document.getElementById('toast');
+  var toastTimer = null;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2200);
+  }
+
+  /* 点赞 / 收藏 */
+  document.querySelectorAll('.icon-btn.like').forEach(function(btn){
+    var base = parseInt(btn.getAttribute('data-count'), 10) || 0;
+    btn.textContent = '♥ ' + base;
+    btn.style.width = 'auto';
+    btn.style.borderRadius = '999px';
+    btn.style.padding = '0 12px';
+    btn.addEventListener('click', function(){
+      var active = btn.classList.toggle('active');
+      var n = active ? base + 1 : base;
+      btn.textContent = '♥ ' + n;
+      toast(active ? '已点赞，感谢支持' : '已取消点赞');
+    });
+  });
+  document.querySelectorAll('.icon-btn.heart').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var active = btn.classList.toggle('active');
+      btn.textContent = active ? '★' : '☆';
+      toast(active ? '已收藏，可在个人中心查看' : '已取消收藏');
+    });
+  });
+
+  /* 复制链接 */
+  function copyText(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function(resolve, reject){
+      try{
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        resolve();
+      }catch(err){ reject(err); }
+    });
+  }
+  function currentShareText(){
+    return document.title + ' ' + window.location.href;
+  }
+  document.querySelectorAll('.icon-btn.copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      copyText(currentShareText())
+        .then(function(){ toast('链接已复制，可以分享给家人了'); })
+        .catch(function(){ toast('复制失败，请手动复制地址栏链接'); });
+    });
+  });
+  document.querySelectorAll('[data-copy-share]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      copyText(currentShareText())
+        .then(function(){ toast('链接已复制'); })
+        .catch(function(){ toast('复制失败，请手动复制地址栏链接'); });
+    });
+  });
+  document.querySelectorAll('[data-share]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      toast('已生成「' + btn.getAttribute('data-share') + '」分享提示，可粘贴链接发送');
+    });
+  });
+
+  /* 弹窗 */
+  function openModal(id){
+    var m = document.getElementById(id);
+    if(!m) return;
+    m.classList.add('open');
+    var focusable = m.querySelector('input, textarea, button');
+    if(focusable) setTimeout(function(){ focusable.focus(); }, 60);
+  }
+  function closeModal(m){ m.classList.remove('open'); }
+  document.querySelectorAll('[data-open]').forEach(function(btn){
+    btn.addEventListener('click', function(){ openModal(btn.getAttribute('data-open')); });
+  });
+  document.querySelectorAll('.modal-mask').forEach(function(mask){
+    mask.addEventListener('click', function(e){
+      if(e.target === mask) closeModal(mask);
+    });
+  });
+  document.querySelectorAll('[data-close]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var m = btn.closest('.modal-mask');
+      if(m) closeModal(m);
+    });
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape'){
+      document.querySelectorAll('.modal-mask.open').forEach(closeModal);
+    }
+  });
+
+  /* 投稿提交 */
+  var submitSend = document.getElementById('submitSend');
+  if(submitSend){
+    submitSend.addEventListener('click', function(){
+      var name = document.getElementById('subName').value.trim();
+      var title = document.getElementById('subTitle').value.trim();
+      if(!name || !title){
+        toast('请先填写昵称与作品标题');
+        return;
+      }
+      closeModal(document.getElementById('submitModal'));
+      toast('投稿已提交，编辑部将在 5 个工作日内联系你');
+      document.getElementById('subName').value = '';
+      document.getElementById('subTitle').value = '';
+      document.getElementById('subDesc').value = '';
+    });
+  }
+
+  /* 作者档案 */
+  var authorTitle = document.getElementById('authorTitle');
+  var authorBody = document.getElementById('authorBody');
+  document.querySelectorAll('[data-author]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var info = btn.getAttribute('data-author') || '';
+      var parts = info.split('｜');
+      authorTitle.textContent = parts[0] || '作者档案';
+      authorBody.textContent = parts[1] || info;
+      openModal('authorModal');
+    });
+  });
+
+  /* 搜索筛选 */
+  var searchForm = document.getElementById('searchForm');
+  var searchInput = document.getElementById('searchInput');
+  var statusEl = document.getElementById('searchStatus');
+  var videoItems = Array.prototype.slice.call(document.querySelectorAll('#videoList .video-item'));
+
+  function resetSearch(){
+    videoItems.forEach(function(item){
+      item.classList.remove('hidden-item','search-hit');
+    });
+    statusEl.textContent = '';
+  }
+  function doSearch(q){
+    var key = q.trim().toLowerCase();
+    if(!key){ resetSearch(); return; }
+    var hit = 0;
+    videoItems.forEach(function(item){
+      var text = (item.textContent + ' ' + (item.getAttribute('data-keys') || '')).toLowerCase();
+      if(text.indexOf(key) !== -1){
+        item.classList.remove('hidden-item');
+        item.classList.add('search-hit');
+        hit++;
+      }else{
+        item.classList.add('hidden-item');
+        item.classList.remove('search-hit');
+      }
+    });
+    statusEl.textContent = hit > 0
+      ? '找到 ' + hit + ' 条与「' + q.trim() + '」相关的视频内容，已高亮显示。'
+      : '暂未找到与「' + q.trim() + '」相关的视频，可尝试「餐桌」「旧屋」「家书」等关键词。';
+    if(hit > 0){
+      var first = document.querySelector('#videoList .search-hit');
+      if(first) first.scrollIntoView({behavior:'smooth', block:'center'});
+    }
+  }
+  searchForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    doSearch(searchInput.value);
+  });
+  searchInput.addEventListener('input', function(){
+    if(!searchInput.value.trim()) resetSearch();
+  });
+
+  /* 数字滚动 */
+  function animateCount(el){
+    var target = parseInt(el.getAttribute('data-count'), 10);
+    if(isNaN(target)) return;
+    var start = null, dur = 1200;
+    function step(ts){
+      if(!start) start = ts;
+      var p = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = Math.round(target * eased).toLocaleString('zh-CN');
+      if(p < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+  var stats = document.querySelectorAll('[data-count]');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          animateCount(en.target);
+          io.unobserve(en.target);
+        }
+      });
+    }, {threshold:.4});
+    stats.forEach(function(s){ io.observe(s); });
+  }else{
+    stats.forEach(animateCount);
+  }
+
+  /* 回到顶部 */
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 520){ toTop.classList.add('show'); }
+    else{ toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+</body>
+              </html>
